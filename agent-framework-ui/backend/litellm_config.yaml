@@ -1,0 +1,21 @@
+# LiteLLM proxy: Gemini chat + embeddings on port 4000
+# Run: set LITELLM_API_KEY, then (from backend with venv activated):
+#   Remove-Item Env:DATABASE_URL -ErrorAction SilentlyContinue
+#   python -m litellm.proxy.proxy_cli --config litellm_config.yaml --port 4000
+# API key can be your Google AI Studio key (same as in backend/.env LITELLM_API_KEY).
+
+model_list:
+  # Chat (agent / RAG)
+  - model_name: gemini-1.5-pro
+    litellm_params:
+      model: gemini/gemini-1.5-pro
+      api_key: os.environ/LITELLM_API_KEY
+  # Embeddings (Cognee indexing during Run cognify)
+  - model_name: gemini/gemini-embedding-001
+    litellm_params:
+      model: gemini/gemini-embedding-001
+      api_key: os.environ/LITELLM_API_KEY
+
+general_settings:
+  # Disable DB / Prisma so we don't need prisma or DATABASE_URL for this proxy.
+  disable_spend_logs: true
